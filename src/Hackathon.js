@@ -1,5 +1,5 @@
 
-Object.defineProperty(exports, "__esModule", { value: true });
+
 class Customer {
     static nextId = 1;
     id;

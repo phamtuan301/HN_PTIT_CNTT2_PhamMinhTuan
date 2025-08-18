@@ -1,5 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+
 class Customer {
     static nextId = 1;
     id;
@@ -33,6 +32,9 @@ class Vehicle {
     }
     returnVehicle() {
         this.isAvailable = true;
+    }
+    getDetails() {
+        console.log(`ID: ${this.id}, Type: ${this.type}, Rental Price per Day: ${this.rentalPricePerDay}`);
     }
 }
 class Car extends Vehicle {
@@ -276,8 +278,16 @@ Lua chon cua ban:`);
                 agency.getVehicleTypeCount();
                 break;
             case "9":
-                const vehicleId1 = parseInt(prompt("ID xe:") ?? "0");
-                agency.getVehicleFetaures(vehicleId1);
+                const search = prompt("Chon doi tuong muon tim kiem(Customer, Vehicle):") ?? "";
+                const searchId = parseInt(prompt("ID:") ?? "0");
+                if (search === "Customer") {
+                    const customer = agency.customers;
+                    customer.filter(customer => customer.id === searchId).forEach(customer => customer.getDetail());
+                }
+                else if (search === "Vehicle") {
+                    const vehicle = agency.vehicles;
+                    vehicle.filter(vehicle => vehicle.id === searchId).forEach(vehicle => vehicle.getDetails());
+                }
                 break;
             case "10":
                 const vehicleId2 = parseInt(prompt("ID xe:") ?? "0");
@@ -291,4 +301,3 @@ Lua chon cua ban:`);
         }
     } while (choice !== "11");
 }
-//# sourceMappingURL=Hackathon.js.map
