@@ -130,7 +130,7 @@ class RentalAgency {
     rentVehicle(customerId, vehicleId, days) {
         const customer = this.customers.find(customer => customer.id === customerId);
         const vehicle = this.vehicles.find(vehicle => vehicle.id === vehicleId);
-        if (!customer || !vehicle) {
+        if (!customer || !vehicle || !vehicle.isAvailable) {
             return null;
         }
         const rental = new Rental(customer, vehicle, days);
@@ -261,8 +261,8 @@ Lua chon cua ban:`);
                 }
                 break;
             case "4":
-                const orderId = parseInt(prompt("ID hop dong:") ?? "0");
-                agency.returnVehicle(orderId);
+                const vehicleId0 = parseInt(prompt("ID xe:") ?? "0");
+                agency.returnVehicle(vehicleId0);
                 console.log("Tra xe thanh cong.");
                 break;
             case "5":
