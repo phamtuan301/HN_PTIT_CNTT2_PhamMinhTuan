@@ -183,7 +183,7 @@ class RentalAgency {
             console.log(`${type}: ${vehicleCounts[type]}`);
         }
     }
-    getVehicleFetaures(vehicleId) {
+    getVehicleFeatures(vehicleId) {
         const vehicle = this.vehicles.find(vehicle => vehicle.id === vehicleId);
         if (!vehicle) {
             console.log("Can't find the vehicle.");
