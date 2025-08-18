@@ -40,8 +40,8 @@ abstract class Vehicle {
     abstract getInsurancePolicy():string;
 }
 class Car extends Vehicle {
-    private features: ["Dieu hoa", "GPS"];
-    private insurancePolicy: "Bao hiem toan dien, mien thuong $500";
+    private features: string[];
+    private insurancePolicy: string;
     constructor (type: string, rentalPricePerDay: number, features: string[], insurancePolicy: string) {
         super(type, rentalPricePerDay);
         this.features = ["Dieu hoa", "GPS"];
@@ -58,8 +58,8 @@ class Car extends Vehicle {
     }
 }
 class Motorcycle extends Vehicle {
-    private features: ["Mu bao hiem di kem"];
-    private insurancePolicy: "Bao hiem trach nhiem dan su co ban";
+    private features: string[];
+    private insurancePolicy: string;
     constructor (type: string, rentalPricePerDay: number, features: string[], insurancePolicy: string) {
         super(type, rentalPricePerDay);
         this.features = ["Mu bao hiem di kem"];
@@ -76,8 +76,8 @@ class Motorcycle extends Vehicle {
     }
 }
 class Truck extends Vehicle {
-    private features: ["Thung hang lon", "Bung nang thuy luc"];
-    private insurancePolicy: "Bao hiem hang hoa va phuong tien thuong mai";
+    private features: string[];
+    private insurancePolicy: string;
     constructor (type: string, rentalPricePerDay: number, features: string[], insurancePolicy: string) {
         super(type, rentalPricePerDay);
         this.features = ["Thung hang lon", "Bung nang thuy luc"];

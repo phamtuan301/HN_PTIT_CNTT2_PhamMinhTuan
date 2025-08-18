@@ -1,5 +1,5 @@
-
-
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 class Customer {
     static nextId = 1;
     id;
@@ -184,7 +184,7 @@ class RentalAgency {
             console.log(`${type}: ${vehicleCounts[type]}`);
         }
     }
-    getVehicleFetaures(vehicleId) {
+    getVehicleFeatures(vehicleId) {
         const vehicle = this.vehicles.find(vehicle => vehicle.id === vehicleId);
         if (!vehicle) {
             console.log("Can't find the vehicle.");
@@ -302,3 +302,4 @@ Lua chon cua ban:`);
         }
     } while (choice !== "11");
 }
+//# sourceMappingURL=Hackathon.js.map
